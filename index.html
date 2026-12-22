@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://www.gravatar.com; connect-src https:; base-uri 'none'; form-action 'none'">
+<title>OSINT Workbench</title>
+<meta name="description" content="Local-first OSINT investigation workbench: link graph, evidence vault with SHA-256 integrity, transparent confidence scoring. Public sources and authorized targets only.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#0f172a">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="app-title">OSINT Workbench</h1>
+    <p id="tagline"></p>
+  </div>
+  <div class="lang-switch" role="group" aria-label="Language / زبان">
+    <button id="lang-en" type="button">EN</button>
+    <button id="lang-fa" type="button">فارسی</button>
+  </div>
+</header>
+
+<section class="card" id="case-bar">
+  <label><span id="cases-label"></span>
+    <select id="case-select"></select>
+  </label>
+  <button id="new-case-btn" type="button"></button>
+  <button id="delete-case-btn" type="button"></button>
+  <button id="export-btn" type="button"></button>
+  <label class="file-btn"><span id="import-label"></span>
+    <input id="import-file" type="file" accept="application/json,.json" class="sr-only">
+  </label>
+  <button id="print-btn" type="button"></button>
+  <form id="case-form" hidden>
+    <label><span id="cf-title-label"></span><input id="cf-title" maxlength="200"></label>
+    <label><span id="cf-question-label"></span><input id="cf-question" maxlength="2000"></label>
+    <label><span id="cf-target-label"></span><input id="cf-target" maxlength="2000"></label>
+    <label><span id="cf-status-label"></span><select id="cf-status"></select></label>
+    <button id="cf-create" type="button"></button>
+  </form>
+</section>
+
+<p id="no-case" class="card"></p>
+
+<main id="workspace" hidden>
+  <section class="card" id="case-head"></section>
+
+  <section class="card">
+    <h2 id="graph-title"></h2>
+    <p id="graph-hint" class="hint"></p>
+    <div id="graph"></div>
+  </section>
+
+  <section class="card">
+    <h2 id="entities-title"></h2>
+    <ul id="entity-list" class="items"></ul>
+    <h3 id="add-entity-title"></h3>
+    <form>
+      <label><span id="entity-type-label"></span><select id="entity-type"></select></label>
+      <label><span id="entity-label-label"></span><input id="entity-label" maxlength="200"></label>
+      <label><span id="entity-notes-label"></span><input id="entity-notes" maxlength="2000"></label>
+      <button id="entity-add" class="add-btn" type="button"></button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 id="links-title"></h2>
+    <ul id="link-list" class="items"></ul>
+    <h3 id="add-link-title"></h3>
+    <form>
+      <label><span id="link-from-label"></span><select id="link-from"></select></label>
+      <label><span id="link-to-label"></span><select id="link-to"></select></label>
+      <label><span id="link-relation-label"></span><input id="link-relation" maxlength="200"></label>
+      <label><span id="link-source-label"></span><input id="link-source" maxlength="2000"></label>
+      <fieldset>
+        <legend id="signals-label"></legend>
+        <div id="signal-boxes"></div>
+      </fieldset>
+      <button id="link-add" class="add-btn" type="button"></button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 id="evidence-title"></h2>
+    <ul id="evidence-list" class="items"></ul>
+    <h3 id="add-evidence-title"></h3>
+    <form>
+      <label><span id="ev-url-label"></span><input id="ev-url" dir="ltr" maxlength="2000" placeholder="https://…"></label>
+      <label><span id="ev-method-label"></span><select id="ev-method"></select></label>
+      <label><span id="ev-obs-label"></span><textarea id="ev-obs" maxlength="2000" rows="2"></textarea></label>
+      <label><span id="ev-int-label"></span><textarea id="ev-int" maxlength="2000" rows="2"></textarea></label>
+      <label><span id="ev-lim-label"></span><textarea id="ev-lim" maxlength="2000" rows="2"></textarea></label>
+      <button id="evidence-add" class="add-btn" type="button"></button>
+    </form>
+  </section>
+
+
+  <section class="card" id="pivots-section">
+    <h2 id="pivots-title"></h2>
+    <p id="pivots-hint" class="hint"></p>
+
+    <h3 id="pivot-username-title"></h3>
+    <form>
+      <label><span id="pv-username-label"></span><input id="pv-username" dir="ltr" maxlength="64" autocomplete="off"></label>
+      <button id="pv-username-run" class="run-btn" type="button"></button>
+    </form>
+    <div id="pv-username-results" aria-live="polite"></div>
+
+    <h3 id="pivot-domain-title"></h3>
+    <form>
+      <label><span id="pv-domain-label"></span><input id="pv-domain" dir="ltr" maxlength="253" placeholder="example.com" autocomplete="off"></label>
+      <button id="pv-domain-run" class="run-btn" type="button"></button>
+    </form>
+    <div id="pv-domain-results" aria-live="polite"></div>
+
+    <h3 id="pivot-email-title"></h3>
+    <form>
+      <label><span id="pv-email-label"></span><input id="pv-email" dir="ltr" maxlength="254" autocomplete="off"></label>
+      <button id="pv-email-run" class="run-btn" type="button"></button>
+    </form>
+    <div id="pv-email-results" aria-live="polite"></div>
+    <h4 id="password-title"></h4>
+    <p id="password-hint" class="hint"></p>
+    <form>
+      <label><span id="pv-password-label"></span><input id="pv-password" type="password" dir="ltr" autocomplete="off"></label>
+      <button id="pv-password-run" class="run-btn" type="button"></button>
+    </form>
+    <div id="pv-password-results" aria-live="polite"></div>
+
+    <h3 id="pivot-file-title"></h3>
+    <label class="file-btn"><span id="pv-file-label"></span>
+      <input id="pv-file" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="sr-only">
+    </label>
+    <div id="pv-file-results" aria-live="polite"></div>
+  </section>
+
+  <section class="card" id="report-section">
+    <h2 id="report-title"></h2>
+    <div id="report-body"></div>
+  </section>
+</main>
+
+<footer>
+  <p id="disclaimer" class="disclaimer"></p>
+  <p id="planned" class="hint"></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

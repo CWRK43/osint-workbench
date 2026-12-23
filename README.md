@@ -1,5 +1,8 @@
 # OSINT Workbench
 
+
+🌐 **Live:** https://cwrk43.github.io/osint-workbench/ · **All tools & guides:** https://cwrk43.github.io/
+
 [فارسی](README.fa.md)
 
 A local-first OSINT investigation workbench: case graph, evidence vault, and

@@ -1,5 +1,8 @@
 # میزکار تحقیقات OSINT
 
+
+🌐 **نسخهٔ زنده:** https://cwrk43.github.io/osint-workbench/ · **همهٔ ابزارها و آموزش‌ها:** https://cwrk43.github.io/
+
 [English](README.md)
 
 میزکار تحقیقات OSINT با داده‌ی محلی: گراف پرونده، خزانه‌ی شواهد و امتیاز

@@ -1,14 +1,22 @@
-# OSINT Workbench
 
+<div align="center">
 
-🌐 **Live:** https://cwrk43.github.io/osint-workbench/ · **All tools & guides:** https://cwrk43.github.io/
+# ◆ OSINT Workbench
 
-[فارسی](README.fa.md)
+<p><strong>Local-first OSINT investigation workbench — case graph, evidence vault, transparent confidence scoring.</strong></p>
+
+<p><code>Local-first PWA</code> <code>Installable · offline app shell</code> <code>EN / فارسی · real RTL</code> <code>MIT</code></p>
+
+<p>🌐 <a href="https://cwrk43.github.io/osint-workbench/"><strong>Live app</strong></a> · <a href="https://cwrk43.github.io/">All tools &amp; guides</a> · <a href="README.fa.md">فارسی</a></p>
+
+</div>
+
+---
+
 
 A local-first OSINT investigation workbench: case graph, evidence vault, and
 transparent confidence scoring, and lawful public-source pivot modules.
 Installable PWA, bilingual English/Persian with real RTL layout.
-Live: https://cwrk43.github.io/osint-workbench/
 
 ## What it does
 

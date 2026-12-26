@@ -1,14 +1,24 @@
-# میزکار تحقیقات OSINT
+<div dir="rtl" lang="fa">
 
 
-🌐 **نسخهٔ زنده:** https://cwrk43.github.io/osint-workbench/ · **همهٔ ابزارها و آموزش‌ها:** https://cwrk43.github.io/
+<div align="center">
 
-[English](README.md)
+# ◆ میزکار تحقیقات OSINT
+
+<p><strong>میزکار تحقیقات OSINT با داده‌ی محلی — گراف پرونده، خزانه‌ی شواهد و امتیاز اطمینان شفاف.</strong></p>
+
+<p><code>PWA محلی‌محور</code> <code>قابل نصب · پوسته‌ی آفلاین</code> <code>EN / فارسی · راست‌چین واقعی</code> <code>MIT</code></p>
+
+<p>🌐 <a href="https://cwrk43.github.io/osint-workbench/"><strong>نسخه‌ی زنده</strong></a> · <a href="https://cwrk43.github.io/">همه‌ی ابزارها و آموزش‌ها</a> · <a href="README.md">English</a></p>
+
+</div>
+
+---
+
 
 میزکار تحقیقات OSINT با داده‌ی محلی: گراف پرونده، خزانه‌ی شواهد و امتیاز
 اطمینان شفاف. PWA قابل نصب، آفلاین و دوزبانه‌ی انگلیسی/فارسی با راست‌چین
 واقعی، با ماژول‌های pivot قانونی از منابع عمومی.
-نسخه زنده: https://cwrk43.github.io/osint-workbench/
 
 ## چه می‌کند
 
@@ -76,3 +86,5 @@
 `node tests/logic.test.js`
 
 مجوز MIT.
+
+</div>

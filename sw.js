@@ -2,7 +2,7 @@
 /* OSINT Workbench service worker. Network-first with cache fallback.
    Only this app's own caches (prefix "osintworkbench-") are ever deleted,
    so sibling tools on the same origin keep their offline copies. */
-var CACHE_NAME = 'osintworkbench-v2';
+var CACHE_NAME = 'osintworkbench-v3';
 var APP_SHELL = [
   './', 'index.html', 'styles.css', 'app.js',
   'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-180.png'

@@ -1,13 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#0f172a"/>
-  <g stroke="#38bdf8" stroke-width="14">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2752"/>
+      <stop offset="1" stop-color="#0a0f1e"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb454"/>
+      <stop offset="1" stop-color="#ff7a59"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <g stroke="#5ee0c0" stroke-width="14" stroke-linecap="round">
     <line x1="256" y1="150" x2="140" y2="340"/>
     <line x1="256" y1="150" x2="372" y2="340"/>
     <line x1="140" y1="340" x2="372" y2="340"/>
     <line x1="256" y1="150" x2="256" y2="380"/>
   </g>
-  <circle cx="256" cy="150" r="52" fill="#f59e0b"/>
-  <circle cx="140" cy="340" r="44" fill="#0ea5e9"/>
-  <circle cx="372" cy="340" r="44" fill="#0ea5e9"/>
-  <circle cx="256" cy="380" r="34" fill="#e2e8f0"/>
+  <circle cx="256" cy="150" r="52" fill="url(#warm)"/>
+  <circle cx="140" cy="340" r="44" fill="#5ee0c0"/>
+  <circle cx="372" cy="340" r="44" fill="#5ee0c0"/>
+  <circle cx="256" cy="380" r="34" fill="#f2f5ff"/>
 </svg>
